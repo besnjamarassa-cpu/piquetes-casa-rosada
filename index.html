@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta de San Valentín</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #ffe6e6;
+            padding: 50px;
+        }
+        #buttons {
+            margin: 20px;
+        }
+        button {
+            margin: 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+        }
+        #yes {
+            background-color: #ff4d4d;
+            color: white;
+        }
+        #no {
+            background-color: #cccccc;
+        }
+        #invitation {
+            display: none;
+            margin-top: 20px;
+            font-size: 18px;
+            color: #d63384;
+        }
+        #hearts {
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+    <h1>¿Quieres ser mi San Valentín?</h1>
+    <div id="buttons">
+        <button id="yes">Sí</button>
+        <button id="no">No</button>
+    </div>
+    <div id="invitation">
+        <p>Sol, te busco el 13 de febrero a las 22:00 horas. Vístete elegante. 💖💕💘</p>
+    </div>
+
+    <script>
+        let yesSize = 1; // Escala inicial del botón Sí
+        const yesButton = document.getElementById('yes');
+        const noButton = document.getElementById('no');
+        const invitation = document.getElementById('invitation');
+
+        noButton.addEventListener('click', function() {
+            yesSize += 0.5; // Aumenta el tamaño del botón Sí
+            yesButton.style.transform = `scale(${yesSize})`;
+            yesButton.style.fontSize = `${16 * yesSize}px`; // Ajusta el texto también
+            yesButton.style.padding = `${10 * yesSize}px ${20 * yesSize}px`; // Ajusta el padding
+        });
+
+        yesButton.addEventListener('click', function() {
+            invitation.style.display = 'block'; // Muestra la invitación
+            document.getElementById('buttons').style.display = 'none'; // Oculta los botones
+        });
+    </script>
+</body>
+</html>
